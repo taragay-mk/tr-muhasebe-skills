@@ -21,10 +21,8 @@ jobs:
           assert skills, "No SKILL.md files found under skills/"
           for path in skills:
               text = path.read_text(encoding="utf-8")
-              assert text.startswith("---
-"), f"{path}: missing YAML frontmatter start"
-              parts = text.split("---
-", 2)
+              assert text.startswith("---\n"), f"{path}: missing YAML frontmatter start"
+              parts = text.split("---\n", 2)
               assert len(parts) >= 3, f"{path}: missing YAML frontmatter end"
               fm = parts[1]
               assert "name:" in fm, f"{path}: missing 'name' in frontmatter"
