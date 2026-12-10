@@ -1,0 +1,33 @@
+name: Validate Skills
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate SKILL.md frontmatter
+        run: |
+          python3 - <<'EOF'
+          from pathlib import Path
+
+          skills = sorted(Path("skills").glob("*/SKILL.md"))
+          assert skills, "No SKILL.md files found under skills/"
+          for path in skills:
+              text = path.read_text(encoding="utf-8")
+              assert text.startswith("---
+"), f"{path}: missing YAML frontmatter start"
+              parts = text.split("---
+", 2)
+              assert len(parts) >= 3, f"{path}: missing YAML frontmatter end"
+              fm = parts[1]
+              assert "name:" in fm, f"{path}: missing 'name' in frontmatter"
+              assert "description:" in fm, f"{path}: missing 'description' in frontmatter"
+              print(f"OK: {path}")
+          EOF
