@@ -21,7 +21,7 @@ Türk Vergi Mevzuatı, Tekdüzen Hesap Planı (TDHP) ve **Luca MMP** iş akışl
   * `ubl-fatura-pdf` — GİB UBL-TR e-Fatura/e-Arşiv XML/ZIP → çevrimdışı PDF
   * `edefter-muavin` — GİB e-Defter Yevmiye ZIP/XML → birleşik Muavin Excel
   * `edefter-hareketsiz` — GİB e-Defter Yevmiye XML/ZIP → 12 ay hareketsiz hesap ve atıl cari denetimi
-  * `luca-yansitma` — 7'li gider muavininden Luca 15 sütunlu aylık yansıtma fişi
+  * `luca-yansitma` — 7'li gider muavininden Luca 14 sütunlu aylık yansıtma fişi
   * `luca-okc` — İVD ÖKC bildiriminden Luca 14 sütunlu mahsup fişi
   * `luca-ivd-vergi` — İVD vergi ödeme PDF/ZIP → Luca 14 sütunlu Ödeme ve Tahakkuk fişi
   * `mizan-analiz` — YMM analitik kusur taraması, Bilanço/Gelir Tablosu/TTK 376 ve LLM YMM özeti
